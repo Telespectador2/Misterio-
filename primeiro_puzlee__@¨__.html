@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafio de Enigmas - Puzzle 1</title>
+    <style>
+        body {
+            background-color: #000;
+            color: #0f0;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            font-size: 16px;
+        }
+
+        .container {
+            border: 2px solid #0f0;
+            padding: 20px;
+            text-align: center;
+            box-sizing: border-box;
+            max-width: 90%;
+            width: 800px;
+        }
+        
+        .image-container {
+            margin-bottom: 30px;
+        }
+
+        .puzzle-question {
+            white-space: pre-wrap;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            font-size: 1.2em;
+            text-align: center;
+            color: #0f0;
+        }
+        
+        /* Estilo para o código Morse, agora levemente visível */
+        .morse-code {
+            color: #333; /* Cor do texto alterada para um cinza escuro */
+            user-select: none;
+            background-color: #000;
+            padding: 2px;
+            margin-bottom: 30px;
+            display: inline-block;
+        }
+        
+        .morse-code::selection {
+            background-color: #0f0;
+            color: #000;
+        }
+
+        .input-prompt {
+            white-space: pre;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .input-prompt::before {
+            content: 'C:\\USERS\\ADMINISTRATOR> Resposta: ';
+            color: #0f0;
+        }
+
+        #user-input {
+            background: none;
+            border: none;
+            color: #0f0;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 18px;
+            caret-color: transparent;
+            outline: none;
+            width: 100%;
+            max-width: 300px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="image-container">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_jM2eEhY7FFYydVbQzWIlao_vAXkEsVVFBg&s" alt="Jesus com os discípulos" style="max-width: 100%; height: auto;">
+        </div>
+        
+        <p class="morse-code" id="morse-code-text">-- .- - . ..- ...</p>
+        <p class="puzzle-question">O que eu sou?</p>
+        
+        <div class="input-prompt">
+            <input type="text" id="user-input" autofocus>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const userInput = document.getElementById('user-input');
+
+            userInput.focus();
+
+            userInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    const answer = userInput.value.toUpperCase().trim();
+                    const correctAnswer = "TRAIDOR";
+
+                    if (answer === correctAnswer) {
+                        alert("Acesso concedido. Prepare-se para o próximo desafio.");
+                        window.location.href = 'segundo_puzzle.html';
+                    } else {
+                        alert("Acesso negado. Sistema encerrado.");
+                        window.close();
+                    }
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
